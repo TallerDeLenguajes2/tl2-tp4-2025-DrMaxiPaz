@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "kYTvkcqQoJY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\maxi0\\Documents\\facultad\\tercer_anio\\2_cuatrimestre\\taller 2\\practica\\tl2-tp4-2025-DrMaxiPaz\\MiwebAPI\\MiwebAPI.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\maxi0\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
+    "C:\\Users\\maxi0\\.nuget\\packages\\microsoft.openapi\\1.6.14\\microsoft.openapi.1.6.14.nupkg.sha512",
+    "C:\\Users\\maxi0\\.nuget\\packages\\swashbuckle.aspnetcore\\6.6.2\\swashbuckle.aspnetcore.6.6.2.nupkg.sha512",
+    "C:\\Users\\maxi0\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\6.6.2\\swashbuckle.aspnetcore.swagger.6.6.2.nupkg.sha512",
+    "C:\\Users\\maxi0\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\6.6.2\\swashbuckle.aspnetcore.swaggergen.6.6.2.nupkg.sha512",
+    "C:\\Users\\maxi0\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\6.6.2\\swashbuckle.aspnetcore.swaggerui.6.6.2.nupkg.sha512"
+  ],
+  "logs": []
+}
