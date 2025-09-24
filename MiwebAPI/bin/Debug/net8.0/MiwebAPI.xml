@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MiwebAPI</name>
+    </assembly>
+    <members>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.GetPedidos">
+            <summary>
+            Devuelve la lista de pedidos
+            </summary>
+            <returns>ok</returns>
+        </member>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.GetCadetes">
+            <summary>
+            Devuelve la lista de cadetes
+            </summary>
+            <returns>ok</returns>
+        </member>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.GetInforme">
+            <summary>
+            Devuelve un informe de la cadeteria
+            </summary>
+            <returns>ok</returns>
+        </member>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.AgregarPedido(OCadeteria.Pedidos)">
+            <summary>
+            Agrega un pedido a la cadeteria
+            </summary>
+            <param name="pedido">objeto pedido a agregar a la lista</param>
+            <returns>ok si se agrego el pedido o </returns>
+        </member>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.AsignarPedido(System.Int32,System.Int32)">
+            <summary>
+            Asigna un pedido a un cadete
+            </summary>
+            <param name="idPedido">id del pedido a asignar</param>
+            <param name="idCadete">id del cadete a asignar</param>
+            <returns>ok si se asigno correctamente, sino </returns>
+        </member>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.CambiarEstadoPedido(System.Int32)">
+            <summary>
+            Cambia el estado de un pedido
+            </summary>
+            <param name="idPedido">id del pedido a cambiar estado</param>
+            <returns>ok o BadRequest</returns>
+        </member>
+        <member name="M:MiwebAPI.Controllers.CadeteriaController.CambiarCadetePedido(System.Int32,System.Int32)">
+            <summary>
+            Cambia el cadete asignado a un pedido
+            </summary>
+            <param name="idPedido">id del pedido a cambiar de cadete</param>
+            <param name="idNuevoCadete">id del nuevo cadete</param>
+            <returns>ok error</returns>
+        </member>
+    </members>
+</doc>

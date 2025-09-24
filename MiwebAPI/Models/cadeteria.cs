@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace OCadeteria;
 
 public class Cliente
@@ -7,7 +9,7 @@ public class Cliente
     private double telefono;
     private string datosReferenciaDireccion;
 
-    public Cliente(string nombre, string direccion, double telefono, string datosReferenciaDireccion = null)
+    public Cliente(string nombre, string direccion, double telefono, string datosReferenciaDireccion)
     {
         this.nombre = nombre;
         this.direccion = direccion;
@@ -44,11 +46,11 @@ public class Pedidos
     public bool Estado { get => estado; set => estado = value; }
     public Cadete Cadete { get => cadete; set => cadete = value; }
 
-    public string VerDireccionCliente()
+    public string? VerDireccionCliente()
     {
         return this.cliente?.Direccion;
     }
-    
+
     /*public void VerDatosCliente()
     {
         System.Console.Write("\nLos datos del cliente son:\n\tNombre: " + this.cliente?.Nombre + "\n\tDireccion: " + this.cliente?.Direccion + "\n\tTelefono: " + this.cliente?.Telefono);
@@ -66,6 +68,10 @@ public class Cadete
     private string direccion;
     private double telefono;
 
+    public Cadete()
+    {
+
+    }
     public Cadete(int id, string nombre, string direccion, double telefono, List<Pedidos> listaPedidos)
     {
         this.id = id;
@@ -74,29 +80,38 @@ public class Cadete
         this.telefono = telefono;
     }
 
-    public int Id { get => id; }
-    public string Nombre { get => nombre; }
-    public string Direccion { get => direccion; }
-    public double Telefono { get => telefono; }
+    public int Id { get => id; set => id = value; }
+    [JsonPropertyName("nombre")]
+    public string Nombre { get => nombre; set => nombre = value; }
+
+    [JsonPropertyName("direccion")]
+    public string Direccion { get => direccion; set => direccion = value; }
+    [JsonPropertyName("telefono")]
+    public double Telefono { get => telefono; set => telefono = value; }
 }
 public class Cadeteria
 {
     private string nombre;
     private double? telefono;
-    private List<Pedidos> listaPedidos;
-    private List<Cadete> listaCadetes;
+    private List<Pedidos> listaPedidos = [];
+    private List<Cadete> listaCadetes = [];
 
+    public Cadeteria()
+    { }
     public Cadeteria(string nombre, double telefono)
     {
         this.nombre = nombre;
         this.telefono = telefono;
         this.listaPedidos = new();
     }
-
-    public string Nombre { get => nombre; }
-    public double? Telefono { get => telefono; }
-    public List<Pedidos> ListaPedidos { get => listaPedidos; set => listaPedidos = value; }
-    public List<Cadete> ListaCadetes { get => listaCadetes; set => listaCadetes = value; }
+    [JsonPropertyName("nombre")]
+    public string Nombre { get ; set ; }
+    [JsonPropertyName("telefono")]
+    public double? Telefono { get ; set ; }
+    [JsonPropertyName("listaPedidos")]
+    public List<Pedidos> ListaPedidos { get ; set ; }
+    [JsonPropertyName("listaCadetes")]
+    public List<Cadete> ListaCadetes { get ; set ; }
 
     public double? JornalACobrar(int id)
     {
@@ -118,49 +133,43 @@ public class Cadeteria
         return pedido;
     }
 
-    public void Informe(Cadeteria Cad)
+    public void Informe()
     {
-        string path = @"C:/Users/maxi0/Documents/facultad/tercer_anio/2_cuatrimestre/taller 2/practica/tl2-tp1-2025-DrMaxiPaz/cadeteria/informe.txt";
-
-        using (StreamWriter escritor = new StreamWriter(path, false))
+        Console.WriteLine($"************Datos de cadetes de {this.Nombre}************");
+        Console.WriteLine($"  Nombre   -   Telefono  -  Cant Pedidos - Pedidos Entregados - ganado ");
+        foreach (var cadete in this.ListaCadetes)
         {
-            escritor.WriteLine($"************Datos de cadetes de {Cad.Nombre}************");
-            escritor.WriteLine($"  Nombre   -   Telefono  -  Cant Pedidos - Pedidos Entregados - ganado ");
-            foreach (var cadete in Cad.ListaCadetes)
-            {
-                int cantPedidos = Cad.ListaPedidos.FindAll(p => p.Estado && p.Cadete == cadete).Count;
-                int pedidosEntregados = Cad.ListaPedidos.FindAll(p => p.Estado).FindAll(p => p.Cadete == cadete).Count;
-                escritor.WriteLine($"{cadete.Nombre}  |   {cadete.Telefono}   |     {cantPedidos}     |    {pedidosEntregados}    |    ${pedidosEntregados * 500}");
-            }
+            int cantPedidos = this.ListaPedidos.FindAll(p => p.Estado && p.Cadete == cadete).Count;
+            int pedidosEntregados = this.ListaPedidos.FindAll(p => p.Estado).FindAll(p => p.Cadete == cadete).Count;
+            Console.WriteLine($"{cadete.Nombre}  |   {cadete.Telefono}   |     {cantPedidos}     |    {pedidosEntregados}    |    ${pedidosEntregados * 500}");
         }
-        Console.WriteLine($"Informe creado...");
     }
-/*
-    public void mostrarCadetes()
-    {
-        Console.WriteLine("\nCadetes disponibles:");
-        foreach (var cadete in ListaCadetes)
+    /*
+        public void mostrarCadetes()
         {
-            System.Console.Write($"{cadete.Id} -  {cadete.Nombre} - Pedidos: ");
-            List<Pedidos> pedidosDeCadete = ListaPedidos?.FindAll(p => p.Cadete?.Id == cadete.Id);
-            if (pedidosDeCadete != null && pedidosDeCadete.Count > 0)
+            Console.WriteLine("\nCadetes disponibles:");
+            foreach (var cadete in ListaCadetes)
             {
-                foreach (var pedido in pedidosDeCadete)
+                System.Console.Write($"{cadete.Id} -  {cadete.Nombre} - Pedidos: ");
+                List<Pedidos> pedidosDeCadete = ListaPedidos?.FindAll(p => p.Cadete?.Id == cadete.Id);
+                if (pedidosDeCadete != null && pedidosDeCadete.Count > 0)
                 {
-                    System.Console.Write($" {pedido.Nro},");
+                    foreach (var pedido in pedidosDeCadete)
+                    {
+                        System.Console.Write($" {pedido.Nro},");
+                    }
                 }
+                else
+                {
+                    Console.Write("Sin pedidos");
+                }
+                Console.WriteLine();
             }
-            else
-            {
-                Console.Write("Sin pedidos");
-            }
-            Console.WriteLine();
         }
-    }
-    */
+        */
     public void AsignarCadeteAPedido(int IdCadete, int NroPedido)
     {
-        if (IdCadete != 0 && NroPedido != 0 && ListaCadetes.Exists(c => c.Id == IdCadete) && ListaPedidos.Exists(p => p.Nro == NroPedido) && ListaPedidos.Find(p => p.Nro == NroPedido).Cadete == null)
+        if (IdCadete != 0 && NroPedido != 0 && ListaCadetes.Exists(c => c.Id == IdCadete) && ListaPedidos.Exists(p => p.Nro == NroPedido) && ListaPedidos.Find(p => p.Nro == NroPedido).Cadete != null)
         {
             Cadete Cad = ListaCadetes.Find(c => c.Id == IdCadete);
             Pedidos Ped = ListaPedidos.Find(p => p.Nro == NroPedido);
@@ -173,17 +182,17 @@ public class Cadeteria
         }
     }
 
-    public void reasignarPedido()
+    public void reasignarPedido(int nroPedido, int idNuevoCadete)
     {
-        verPedidos();
+        /*verPedidos();
         Console.Write("Ingrese el número del pedido a reasignar: ");
-        int nroPedido = Convert.ToInt32(Console.ReadLine() ?? "0");
-        Pedidos pedido = ListaPedidos?.Find(p => p.Nro == nroPedido);
+        int nroPedido = Convert.ToInt32(Console.ReadLine() ?? "0");*/
+        Pedidos? pedido = ListaPedidos?.Find(p => p.Nro == nroPedido) ?? null;
 
-        Console.Write("Ingrese el nombre del cadete destino: ");
-        string nombreDestino = Console.ReadLine() ?? "";
-        Cadete cadeteDestino = ListaCadetes?.Find(c => c.Nombre.Equals(nombreDestino));
-        if (ListaCadetes?.Contains(pedido.Cadete) == true && ListaCadetes?.Contains(cadeteDestino) == true && ListaPedidos?.Contains(pedido) == true && !pedido.Estado)
+        /*Console.Write("Ingrese el nombre del cadete destino: ");
+        string nombreDestino = Console.ReadLine() ?? "";*/
+        Cadete? cadeteDestino = ListaCadetes?.Find(c => c.Id ==  idNuevoCadete) ?? null;
+        if (pedido != null && cadeteDestino != null && ListaCadetes?.Contains(pedido.Cadete) == true && ListaCadetes?.Contains(cadeteDestino) == true && ListaPedidos?.Contains(pedido) == true && !pedido.Estado)
         {
             pedido.Cadete = cadeteDestino;
             Console.WriteLine($"Pedido {pedido.Nro} reasignado al cadete {cadeteDestino.Nombre}.");
@@ -208,21 +217,21 @@ public class Cadeteria
             System.Console.WriteLine($"\n******No se realizaron pedidos******\n");
         }
     }
-/*
-    public void verPedidosPendientes()
-    {
-        if (ListaPedidos.Any(p => !p.Estado))
+    /*
+        public void verPedidosPendientes()
         {
-            System.Console.WriteLine($"\nPedidos pendientes:");
-            foreach (var pedido in ListaPedidos.Where(p => !p.Estado))
+            if (ListaPedidos.Any(p => !p.Estado))
             {
-                System.Console.WriteLine($"- Pedido Nro: {pedido.Nro} , Cliente: {pedido.Cliente.Nombre} , Direccion: {pedido.Cliente.Direccion} , Telefono: {pedido.Cliente.Telefono} , Estado: Pendiente");
+                System.Console.WriteLine($"\nPedidos pendientes:");
+                foreach (var pedido in ListaPedidos.Where(p => !p.Estado))
+                {
+                    System.Console.WriteLine($"- Pedido Nro: {pedido.Nro} , Cliente: {pedido.Cliente.Nombre} , Direccion: {pedido.Cliente.Direccion} , Telefono: {pedido.Cliente.Telefono} , Estado: Pendiente");
+                }
             }
-        }
-        else
-        {
-            System.Console.WriteLine($"\n******No hay pedidos pendientes******\n");
-        }
-    }*/
+            else
+            {
+                System.Console.WriteLine($"\n******No hay pedidos pendientes******\n");
+            }
+        }*/
 }
 
