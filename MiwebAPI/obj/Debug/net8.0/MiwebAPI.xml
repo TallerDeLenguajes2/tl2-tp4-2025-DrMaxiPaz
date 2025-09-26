@@ -48,9 +48,9 @@
             <summary>
             Cambia el cadete asignado a un pedido
             </summary>
-            <param name="idPedido">id del pedido a cambiar de cadete</param>
+            <param name="nroPedido">id del pedido a cambiar de cadete</param>
             <param name="idNuevoCadete">id del nuevo cadete</param>
-            <returns>ok error</returns>
+            <returns>ok o BadRequest</returns>
         </member>
     </members>
 </doc>

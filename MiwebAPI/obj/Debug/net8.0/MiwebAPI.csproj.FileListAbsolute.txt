@@ -72,3 +72,4 @@ C:\Users\maxi0\Documents\facultad\tercer_anio\2_cuatrimestre\taller_2\practica\t
 C:\Users\maxi0\Documents\facultad\tercer_anio\2_cuatrimestre\taller_2\practica\tl2-tp4-2025-DrMaxiPaz\MiwebAPI\obj\Debug\net8.0\MiwebAPI.pdb
 C:\Users\maxi0\Documents\facultad\tercer_anio\2_cuatrimestre\taller_2\practica\tl2-tp4-2025-DrMaxiPaz\MiwebAPI\obj\Debug\net8.0\MiwebAPI.genruntimeconfig.cache
 C:\Users\maxi0\Documents\facultad\tercer_anio\2_cuatrimestre\taller_2\practica\tl2-tp4-2025-DrMaxiPaz\MiwebAPI\obj\Debug\net8.0\ref\MiwebAPI.dll
+C:\Users\maxi0\Documents\facultad\tercer_anio\2_cuatrimestre\taller_2\practica\tl2-tp4-2025-DrMaxiPaz\MiwebAPI\bin\Debug\net8.0\json\pedidos.json

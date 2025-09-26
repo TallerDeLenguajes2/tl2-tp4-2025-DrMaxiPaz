@@ -17,10 +17,10 @@ public class Cliente
         this.datosReferenciaDireccion = datosReferenciaDireccion;
     }
 
-    public string Nombre { get => nombre; }
-    public string Direccion { get => direccion; }
-    public double Telefono { get => telefono; }
-    public string DatosReferenciaDireccion { get => datosReferenciaDireccion; }
+    public string Nombre { get => nombre; set => nombre = value; }
+    public string Direccion { get => direccion; set => direccion = value; }
+    public double Telefono { get => telefono; set => telefono = value; }
+    public string DatosReferenciaDireccion { get => datosReferenciaDireccion; set => datosReferenciaDireccion = value; }
 }
 
 public class Pedidos
@@ -31,24 +31,27 @@ public class Pedidos
     private bool estado;
     private Cadete cadete;
 
-    public Pedidos(int nro, string obs, Cliente cliente)
-    {
-        this.nro = nro;
-        this.obs = obs;
-        this.cliente = cliente;
-        this.estado = false;
-        this.cadete = null;
-    }
-
-    public int Nro { get => nro; }
-    public string Obs { get => obs; }
-    public Cliente Cliente { get => cliente; }
+    public int Nro { get => nro; set => nro = value; }
+    public string Obs { get => obs; set => obs = value; }
+    public Cliente Cliente { get => cliente; set => cliente = value; }
     public bool Estado { get => estado; set => estado = value; }
     public Cadete Cadete { get => cadete; set => cadete = value; }
 
+    public Pedidos()
+    {
+    }
+    public Pedidos(int nro, string obs, Cliente cliente)
+    {
+        this.Nro = nro;
+        this.Obs = obs;
+        this.Cliente = cliente;
+        this.Estado = false;
+        this.Cadete = null;
+    }
+
     public string? VerDireccionCliente()
     {
-        return this.cliente?.Direccion;
+        return this.Cliente?.Direccion;
     }
 
     /*public void VerDatosCliente()
@@ -58,7 +61,7 @@ public class Pedidos
 
     public void MarcarComoEntregado()
     {
-        this.estado = true;
+        this.Estado = true;
     }
 }
 public class Cadete
@@ -70,7 +73,6 @@ public class Cadete
 
     public Cadete()
     {
-
     }
     public Cadete(int id, string nombre, string direccion, double telefono, List<Pedidos> listaPedidos)
     {
@@ -105,13 +107,13 @@ public class Cadeteria
         this.listaPedidos = new();
     }
     [JsonPropertyName("nombre")]
-    public string Nombre { get ; set ; }
+    public string Nombre { get; set; }
     [JsonPropertyName("telefono")]
-    public double? Telefono { get ; set ; }
+    public double? Telefono { get; set; }
     [JsonPropertyName("listaPedidos")]
-    public List<Pedidos> ListaPedidos { get ; set ; }
+    public List<Pedidos> ListaPedidos { get; set; }
     [JsonPropertyName("listaCadetes")]
-    public List<Cadete> ListaCadetes { get ; set ; }
+    public List<Cadete> ListaCadetes { get; set; }
 
     public double? JornalACobrar(int id)
     {
@@ -191,8 +193,8 @@ public class Cadeteria
 
         /*Console.Write("Ingrese el nombre del cadete destino: ");
         string nombreDestino = Console.ReadLine() ?? "";*/
-        Cadete? cadeteDestino = ListaCadetes?.Find(c => c.Id ==  idNuevoCadete) ?? null;
-        if (pedido != null && cadeteDestino != null && ListaCadetes?.Contains(pedido.Cadete) == true && ListaCadetes?.Contains(cadeteDestino) == true && ListaPedidos?.Contains(pedido) == true && !pedido.Estado)
+        Cadete? cadeteDestino = ListaCadetes?.Find(c => c.Id == idNuevoCadete) ?? null;
+        if (pedido != null && cadeteDestino != null)
         {
             pedido.Cadete = cadeteDestino;
             Console.WriteLine($"Pedido {pedido.Nro} reasignado al cadete {cadeteDestino.Nombre}.");

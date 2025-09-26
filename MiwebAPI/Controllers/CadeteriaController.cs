@@ -1,6 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using OCadeteria;
 using CARGAR;
+using DatosCadeteria;
+using DatosCadetes;
+using DatosPedidos;
+
 
 namespace MiwebAPI.Controllers
 {
@@ -8,15 +12,22 @@ namespace MiwebAPI.Controllers
     [Route("[controller]")]
     public class CadeteriaController : ControllerBase
     {
-        private IAccesoADatos accesoADatos;
+
+        private AccesoADatosCadeteria DatosCadeteria;
+        private AccesoADatosCadetes DatosCadetes;
+        private AccesoADatosPedidos DatosPedidos;
         private Cadeteria cadeteria;
 
 
         public CadeteriaController()
         {
-            accesoADatos = new AccesoADatosJSON();
-            List<Cadete> listaCadetes = accesoADatos.LeerCadetes();
-            cadeteria = accesoADatos.LeerNegocio(listaCadetes);
+            DatosCadeteria = new();
+            DatosCadetes = new();
+            DatosPedidos = new();
+
+            cadeteria = DatosCadeteria.Obtener();
+            cadeteria.ListaCadetes = DatosCadetes.Obtener();
+            cadeteria.ListaPedidos = DatosPedidos.Obtener();
         }
 
         /// <summary>
@@ -26,7 +37,7 @@ namespace MiwebAPI.Controllers
         [HttpGet("GetPedidos")]
         public IActionResult GetPedidos()
         {
-            List<Pedidos> listaPedidos = cadeteria.ListaPedidos ?? [];
+            List<Pedidos> listaPedidos =  DatosPedidos.Obtener() ?? [];
             return Ok(listaPedidos);
         }
 
@@ -63,6 +74,7 @@ namespace MiwebAPI.Controllers
             cadeteria.ListaPedidos.Add(pedido);
             if (cadeteria.ListaPedidos.Contains(pedido))
             {
+                DatosPedidos.Guardar(cadeteria.ListaPedidos);
                 return Ok(" Pedido agregado correctamente");
             }
             else
@@ -85,6 +97,7 @@ namespace MiwebAPI.Controllers
             Pedidos? pedido = cadeteria.ListaPedidos.Find(p => p.Nro == idPedido) ?? null;
             if (pedido != null && cadete.Id == idCadete && cadeteria.ListaPedidos.Contains(pedido))
             {
+                DatosPedidos.Guardar(cadeteria.ListaPedidos);
                 return Ok(" Pedido asignado correctamente");
             }
             else
@@ -107,6 +120,7 @@ namespace MiwebAPI.Controllers
                 pedido.MarcarComoEntregado();
                 if (pedido.Estado == true)
                 {
+                    DatosPedidos.Guardar(cadeteria.ListaPedidos);
                     return Ok(" Pedido marcado como entregado");
                 }
             }
@@ -116,7 +130,7 @@ namespace MiwebAPI.Controllers
         /// <summary>
         /// Cambia el cadete asignado a un pedido
         /// </summary>
-        /// <param name="idPedido">id del pedido a cambiar de cadete</param>
+        /// <param name="nroPedido">id del pedido a cambiar de cadete</param>
         /// <param name="idNuevoCadete">id del nuevo cadete</param>
         /// <returns>ok o BadRequest</returns>
         [HttpPut("CambiarCadetePedido")]
@@ -124,9 +138,10 @@ namespace MiwebAPI.Controllers
         {
             cadeteria.reasignarPedido(nroPedido, idNuevoCadete);
             Pedidos? pedido = cadeteria.ListaPedidos?.Find(p => p.Nro == nroPedido) ?? null;
-            Cadete? cadeteDestino = cadeteria.ListaCadetes?.Find(c => c.Id ==  idNuevoCadete) ?? null;
-            if (pedido != null && cadeteDestino != null && cadeteria.ListaPedidos.Find(p => p.Nro == nroPedido).Cadete.Id == idNuevoCadete)
+            Cadete? cadeteDestino = cadeteria.ListaCadetes?.Find(c => c.Id == idNuevoCadete) ?? null;
+            if (pedido != null && cadeteDestino != null)
             {
+                DatosPedidos.Guardar(cadeteria.ListaPedidos);
                 return Ok(" Pedido reasignado correctamente");
             }
             else
